@@ -1,0 +1,127 @@
+﻿<Window x:Class="TextEditor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TextEditor"
+        mc:Ignorable="d"
+        Title="Alien Editor" Height="450" Width="800" ResizeMode="NoResize" Topmost="False" WindowState="Normal" Icon="Resources/Icon.bmp" BorderBrush="Aqua" BorderThickness="3,3,3,3">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem x:Name="menuFile" Header="ფაილი">
+                <MenuItem x:Name="createNewFile" Header="ახალი ფაილის შექმნა" Click="createNewFile_Click">
+                    <MenuItem.Icon>
+                        <Image Source="Resources/CreateNewFile.ico"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="openNewFile" Header="ფაილის გახსნა" Click="openNewFile_Click">
+                    <MenuItem.Icon>
+                        <Image Source="Resources/OpenFile.ico"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="saveFile" Header="ფაილის შენახვა" Click="saveFile_Click">
+                    <MenuItem.Icon>
+                        <Image Source="Resources/SaveFile.ico"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="exitProgram" Header="პროგრამიდან გამოსვლა" Click="exitProgram_Click">
+                    <MenuItem.Icon>
+                        <Image Source="Resources/Exit.ico"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+
+            <MenuItem x:Name="menuEdit" Header="რედაქტირება" >
+                <MenuItem x:Name="selectFont" Header="სიმბოლოების სტილი">
+                    <MenuItem.Icon>
+                        <Image Source="Resources/Font.ico"/>
+                    </MenuItem.Icon>
+                    <MenuItem x:Name="timesNewRomanFont" Header="Times New Roman" IsCheckable="True" StaysOpenOnClick="True" Click="timesNewRomanFont_Click"/>
+                    <MenuItem x:Name="verdanaFont" Header="Verdana" IsCheckable="True" StaysOpenOnClick="True" Click="verdanaFont_Click"/>
+                </MenuItem>
+                <Separator/>
+                <MenuItem x:Name="copyText" Header="კოპირება" Command="ApplicationCommands.Copy" InputGestureText="Ctrl+C">
+                    <MenuItem.Icon>
+                        <Image Source="Resources/Copy.ico"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator/>
+                <MenuItem x:Name="pasteText" Header="ჩამატება" Command="ApplicationCommands.Paste" InputGestureText="Ctrl+V">
+                    <MenuItem.Icon>
+                        <Image Source="Resources/Paste.ico"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator/>
+                <MenuItem x:Name="cutText" Header="ამოჭრა" Command="ApplicationCommands.Cut" InputGestureText="Ctrl+X">
+                    <MenuItem.Icon>
+                        <Image Source="Resources/Cut.ico"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+
+        </Menu>
+        <ToolBarTray DockPanel.Dock="Top">
+            <ToolBar>
+                <Button x:Name="buttonSave" ToolTip="ფაილის შენახვა" Click="saveFile_Click">
+                    <Image Source="Resources/SaveFile.ico" Width="30px" Height="30px"/>
+                </Button>
+                <Button x:Name="buttonOpen" ToolTip="ფაილის გახსნა" Click="openNewFile_Click">
+                    <Image Source="Resources/OpenFile.ico" Width="30px" Height="30px"/>
+                </Button>
+                <Button x:Name="buttonCut" ToolTip="ამოჭრა" Command="ApplicationCommands.Cut">
+                    <Image Source="Resources/Cut.ico" Width="30px" Height="30px"/>
+                </Button>
+                <Button x:Name="buttonPaste" ToolTip="ჩამატება" Command="ApplicationCommands.Paste">
+                    <Image Source="Resources/Paste.ico" Width="30px" Height="30px"/>
+                </Button>
+                <Button x:Name="buttonCopy" ToolTip="კოპირება" Command="ApplicationCommands.Copy">
+                    <Image Source="Resources/Copy.ico" Width="30px" Height="30px"/>
+                </Button>
+                <Button x:Name="buttonSelectAll" ToolTip="ყველა სიმბოლოს მონიშვნა" Command="ApplicationCommands.SelectAll">
+                    <Image Source="Resources/SelectAll.ico" Width="30px" Height="30px"/>
+                </Button>
+                <Label Background="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" BorderBrush="{DynamicResource {x:Static SystemColors.ControlDarkDarkBrushKey}}" Foreground="#FFE2E2E2">
+                    სიმბოლოების ზომა:
+                </Label>
+                <ComboBox x:Name="selectFontiSize" SelectionChanged="selectFontiSize_SelectionChanged" Margin="0,8" VerticalAlignment="Stretch" Foreground="#FF00E8FF">
+                    <ComboBox.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                            <GradientStop Color="#FF2072B8" Offset="0"/>
+                            <GradientStop Color="#FFCFCDF9" Offset="0.996"/>
+                        </LinearGradientBrush>
+                    </ComboBox.Background>
+                    <ComboBoxItem>10</ComboBoxItem>
+                    <ComboBoxItem IsSelected="True">14</ComboBoxItem>
+                    <ComboBoxItem>16</ComboBoxItem>
+                    <ComboBoxItem>20</ComboBoxItem>
+                    <ComboBoxItem>24</ComboBoxItem>
+                    <ComboBoxItem>32</ComboBoxItem>
+                    <ComboBoxItem>48</ComboBoxItem>
+                </ComboBox>
+                <Label>ფონის ფერი:</Label>
+                <ComboBox x:Name="changeTextBoxBackground" SelectionChanged="changeTextBoxBackground_SelectionChanged">
+                    <ComboBoxItem>თეთრი</ComboBoxItem>
+                    <ComboBoxItem>ნარინჯისფერი</ComboBoxItem>
+                    <ComboBoxItem>წითელი</ComboBoxItem>
+                    <ComboBoxItem>მწვანე</ComboBoxItem>
+                    <ComboBoxItem>ლურჯი</ComboBoxItem>
+                    <ComboBoxItem>ცისფერი</ComboBoxItem>
+                    <ComboBoxItem>იისფერი</ComboBoxItem>
+                </ComboBox>
+                <Label>ტექსტის ფერი:</Label>
+                <ComboBox x:Name="changeTextBoxColor" SelectionChanged="changeTextBoxColor_SelectionChanged">
+                    <ComboBoxItem>თეთრი</ComboBoxItem>
+                    <ComboBoxItem>ნარინჯისფერი</ComboBoxItem>
+                    <ComboBoxItem>წითელი</ComboBoxItem>
+                    <ComboBoxItem>მწვანე</ComboBoxItem>
+                    <ComboBoxItem>ლურჯი</ComboBoxItem>
+                    <ComboBoxItem>ცისფერი</ComboBoxItem>
+                    <ComboBoxItem>იისფერი</ComboBoxItem>
+                </ComboBox>
+            </ToolBar>
+        </ToolBarTray>
+        <TextBox x:Name="textBox" Width="782" Margin="0,5,0,0" FontSize="14" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"/>
+
+
+    </DockPanel>
+</Window>
